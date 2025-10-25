@@ -1,0 +1,143 @@
+.App {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 72px);
+  background: var(--page);
+  color: var(--text);
+}
+.App::before, .App::after, .particle-field {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.App::before, .App::after {
+  z-index: -3;
+  background: linear-gradient(125deg, var(--sky-one), var(--page) 32%, var(--sky-two) 70%, var(--sky-one));
+  background-size: 400% 400%;
+}
+.App::after {
+  z-index: -2;
+  background-image: linear-gradient(125deg, var(--sky-break-one), var(--page) 32%, var(--sky-break-two) 70%, var(--sky-break-one));
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.App[data-mode*="break" i]::after { opacity: 1; }
+.particle-field { z-index: -1; display: block; }
+.clock-card {
+  position: relative;
+  width: min(880px, 100%);
+  padding: 0 clamp(21px, 4vw, 46px);
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 5%, var(--glass)), var(--glass) 62%);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 90px -24px var(--shadow);
+}
+.clock-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--border-angle), transparent 8%, var(--accent) 24%, transparent 42%, transparent 64%, var(--ring-start) 76%, transparent 92%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .30;
+}
+.clock-header, .brand, .settings-button, .timer-controls, .start-button, .reset-button,
+.length-row, .stepper, .mode-label, .timer-status { display: flex; align-items: center; }
+.clock-header { justify-content: space-between; gap: 16px; padding: 25px 0 24px; border-bottom: 1px solid var(--line); }
+.brand { gap: 12px; }
+.brand h1 { font-size: clamp(21px, 3vw, 26px); line-height: 1.2; letter-spacing: -.045em; font-weight: 650; margin: 0; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; color: var(--accent); border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.brand-mark svg { width: 29px; height: 29px; }
+.animated-button { position: relative; overflow: hidden; appearance: none; color: var(--text); border: 1px solid var(--line); }
+.animated-button:disabled { opacity: .45; }
+.settings-button, .reset-button { background: var(--surface-raised); color: var(--text); }
+.settings-button { gap: 7px; padding: 9px 13px; min-height: 38px; border-radius: 11px; font-size: .875rem; font-weight: 550; }
+.clock-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(25px, 4.5vw, 60px); padding: 30px 0; align-items: center; }
+.timer-section { display: flex; flex-direction: column; align-items: center; gap: 15px; min-width: 0; }
+.timer-dial { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 325px); aspect-ratio: 1; border-radius: 50%; }
+.timer-dial::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 18%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 76%), var(--well);
+  box-shadow: inset 0 0 30px color-mix(in srgb, var(--ring-start) 6%, transparent);
+}
+.progress-ring { grid-area: 1/1; width: 100%; height: 100%; overflow: visible; }
+.dial-major { stroke: var(--accent); opacity: .61; }
+.dial-minor { stroke: var(--muted); opacity: .30; }
+.ring-track { stroke: var(--line); }
+.ring-arc { transition: stroke-dashoffset .88s linear, opacity .2s; }
+.ring-halo { opacity: .5; }
+.dial-content { grid-area: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+.mode-label { gap: 7px; font-size: .74rem; line-height: 1.35; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.mode-dot { width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.time-readout { position: relative; }
+.rolling-time { display: inline-flex; font-family: var(--digit-font); font-weight: 500; font-size: clamp(38px, 6vw, 69px); line-height: 1.26; letter-spacing: -.07em; }
+.digit-slot, .length-value { display: inline-grid; position: relative; overflow: hidden; }
+.digit-slot { width: .585em; height: 1.26em; }
+.digit-colon { width: .38em; }
+.digit-face, .length-face { position: absolute; inset: 0; display: grid; place-items: center; }
+.digit-face::before, .length-face::before { content: attr(data-glyph); }
+.timer-status { gap: 6px; color: var(--muted); font-size: .8rem; }
+.timer-status i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid currentColor; }
+.App[data-running="true"] .timer-status i { background: var(--accent); border-color: var(--accent); }
+.timer-controls { gap: 9px; justify-content: center; }
+.start-button, .reset-button { min-height: 44px; justify-content: center; border-radius: 12px; }
+.start-button { gap: 9px; padding: 11px 24px; min-width: 128px; background: var(--accent); color: var(--accent-contrast); border-color: transparent; font-weight: 700; }
+.reset-button { width: 44px; padding: 0; }
+.setup-section { display: grid; gap: 22px; min-width: 0; }
+.section-heading { font-size: .78rem; font-weight: 650; line-height: 1.3; color: var(--muted); letter-spacing: .095em; text-transform: uppercase; margin: 0 0 11px; }
+.preset-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.preset-button { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 9px; border-radius: 11px; color: var(--text); background: var(--well); }
+.preset-values { font: 500 clamp(15px, 2vw, 20px)/1.1 var(--digit-font); letter-spacing: -.065em; }
+.preset-slash { display: inline-block; margin-inline: .12em; color: var(--muted); }
+.preset-name { color: var(--muted); font-size: .74rem; }
+.preset-button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--accent) 63%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.preset-button[aria-pressed="true"] .preset-values { color: var(--accent); }
+.length-controls { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 9px 0; }
+.length-row { justify-content: space-between; gap: 12px; padding: 5px 0; min-height: 43px; }
+.length-label { font-size: .92rem; font-weight: 550; }
+.stepper { gap: 4px; }
+.step-button { display: grid; place-items: center; padding: 0; width: 33px; height: 33px; border-radius: 8px; background: var(--surface-raised); }
+.length-value { vertical-align: middle; width: 2.25em; height: 1.65em; font: 500 1rem/1.65 var(--digit-font); }
+.stats-strip { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 12px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--well); }
+.stat { display: flex; flex-direction: column-reverse; gap: 2px; align-items: flex-start; }
+.stat + .stat { border-left: 1px solid var(--line); padding-left: 16px; }
+.stat dt { color: var(--muted); font-size: .78rem; }
+.stat dd { position: relative; margin: 0; font: 500 1.25rem/1.3 var(--digit-font); }
+.completion-badge { position: absolute; bottom: 90%; left: 0; white-space: nowrap; border-radius: 20px; padding: 3px 7px; font: 650 .73rem/1.2 system-ui, sans-serif; background: var(--surface-raised); color: var(--accent); }
+.shortcut-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 14px; row-gap: 8px; margin: 0; padding: 16px 0 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+.shortcut-hint > span { display: inline-flex; gap: 5px; align-items: center; }
+kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--well); font: 500 .7rem/1.4 var(--digit-font); }
+
+@media (max-width: 710px) {
+  .App { padding: 20px 14px; }
+  .clock-card { width: min(100%, 460px); border-radius: 21px; }
+  .clock-header { padding: 17px 0; }
+  .clock-layout { grid-template-columns: 1fr; gap: 26px; padding: 20px 0; }
+  .timer-section { gap: 11px; }
+  .timer-dial { width: min(80%, 280px); }
+  .rolling-time { font-size: clamp(33px, 12vw, 59px); }
+  .setup-section { gap: 17px; }
+  .preset-values { font-size: 18px; }
+  .shortcut-hint { column-gap: 10px; }
+}
+@media (max-width: 340px) {
+  .App { padding: 8px; }
+  .clock-card { padding: 0 13px; }
+  .settings-button > span:not(.button-ripple) { display: none; }
+  .preset-button { padding: 10px 6px; }
+}
