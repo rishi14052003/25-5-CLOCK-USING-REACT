@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+# 25 + 5 Clock
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Pomodoro timer for the browser, built with React 19 and Create React App. Start with a 25-minute session and a 5-minute break. The fourth completed session earns a 15-minute long break.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Install Node.js with npm, then run `npm ci` and `npm start` from the project folder. The app opens at `http://localhost:3000`. The beep and font are bundled with the app. Setup requires no environment variables or API keys.
 
-### `npm start`
+| Command | What it does |
+| --- | --- |
+| `npm start` | Run the development server |
+| `npm test -- --watchAll=false` | Run the timer and interface tests once |
+| `npm run build` | Create the production bundle in `build/` |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Using the clock
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Choose 25/5, 50/10, or 15/3, or set each length from 1 to 60 minutes. Pause the timer to change lengths. Reset restores the 25/5 defaults and rewinds the alert.
+- The clock uses a deadline to stay in time when a browser tab is throttled. Each phase shows `00:00` for one second before switching. Turn off **Auto-start next phase** in Settings to wait at the next phase's full length.
+- Settings also controls the long break, sound, volume, browser notifications, and system, light, or dark appearance. The browser asks for notification permission on the first start when notifications are enabled.
+- **Today** tracks completed sessions and whole minutes spent focusing, including partial sessions. Daily totals roll over at local midnight. Lengths, presets, settings, and stats are saved in this browser. Reopening the clock starts a fresh, paused session.
+- A gradient ring shows the time remaining. The last ten seconds add a heartbeat effect. Digit rolls, phase ripples, particles, and confetti respect the system's reduced-motion preference.
 
-### `npm test`
+| Shortcut | Action |
+| --- | --- |
+| Space | Start or pause |
+| R | Reset |
+| ↑ or ↓ | Increase or decrease the session length |
+| M | Mute or unmute |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Shortcuts are active outside form controls. Press Escape to close Settings.
 
-### `npm run build`
+## Project structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```text
+.
+├── public/
+│   ├── clock.svg
+│   ├── index.html
+│   ├── manifest.json
+│   └── robots.txt
+├── src/
+│   ├── assets/sounds/beep.wav
+│   ├── components/
+│   │   ├── AnimatedButton.jsx
+│   │   ├── Controls.jsx
+│   │   ├── Header.jsx
+│   │   ├── LengthControl.jsx
+│   │   ├── ParticlesBackground.jsx
+│   │   ├── PresetButtons.jsx
+│   │   ├── ProgressRing.jsx
+│   │   ├── SessionCounter.jsx
+│   │   ├── SettingsPanel.jsx
+│   │   └── TimerDisplay.jsx
+│   ├── hooks/
+│   │   ├── useDocumentTitle.js
+│   │   ├── useKeyboardShortcuts.js
+│   │   ├── useLocalStorage.js
+│   │   ├── useMediaQuery.js
+│   │   ├── useNotifications.js
+│   │   └── useTimer.js
+│   ├── styles/
+│   │   ├── animations.css
+│   │   ├── App.css
+│   │   ├── SettingsPanel.css
+│   │   └── variables.css
+│   ├── utils/
+│   │   ├── constants.js
+│   │   ├── formatTime.js
+│   │   └── motionConstants.js
+│   ├── App.jsx
+│   ├── App.test.jsx
+│   ├── index.css
+│   ├── index.js
+│   └── setupTests.js
+├── .gitignore
+├── package-lock.json
+├── package.json
+└── README.md
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Screenshots
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+_Screenshot placeholder · Desktop clock, mobile clock, and Settings drawer._
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The phase alert is the [freeCodeCamp testable-projects beep](https://cdn.freecodecamp.org/testable-projects-fcc/audio/BeepSound.wav).
